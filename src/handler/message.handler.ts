@@ -15,7 +15,7 @@ const createErrorResponse = (message: string): WebSocketResponse => {
 // Handler especificos
 // const message = { type: 'GET_PARTIES', payloaD: NULL }}
 // socket.send(JSON.stringify(message))
-const handleGetParties = (): WebSocketResponse => {
+export const handleGetParties = (): WebSocketResponse => {
   // para probarlo, en la consola del navegador
   return { type: "PARTIES_LIST", payload: partyService.getAll() };
 };

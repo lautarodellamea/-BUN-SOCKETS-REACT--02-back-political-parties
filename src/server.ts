@@ -2,7 +2,8 @@ import { SERVER_CONFIG } from "./config/server-config";
 import indexHtml from "../public/index.html";
 import { generateUuid } from "./utils/generate-uuid";
 import type { WebSocketData } from "./types";
-import { handleMessage } from "./handler/message.handler";
+import { handleGetParties, handleMessage } from "./handler/message.handler";
+import { partyService } from "./services/party.service";
 
 export const createServer = () => {
   const server = Bun.serve<WebSocketData>({
@@ -34,6 +35,13 @@ export const createServer = () => {
 
         // suscribirse a un canal ni bien se conecte el cliente
         ws.subscribe(SERVER_CONFIG.defaultChannelName);
+
+
+        // enviar la lista de partidos al cliente
+
+        const responseString = JSON.stringify(handleGetParties());
+
+        ws.send(responseString);
       },
 
       message(ws, message: string) {

@@ -22,6 +22,7 @@ class PartyService {
       votes: 0,
     };
 
+    this.partiesStore.add(newParty);
     return newParty;
   }
 
